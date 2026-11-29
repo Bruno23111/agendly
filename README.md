@@ -1,5 +1,9 @@
 # 📅 Agendly — Agendamento Inteligente & Gestão de Serviços
 
+<p align="center">
+  <img src="docs/screenshots/layout.png" alt="Agendly Plataforma Completa" width="100%">
+</p>
+
 **Agendly** é uma plataforma SaaS moderna, de alta conversão e resiliente de agendamento online e gerenciamento completo para clínicas, consultórios, salões e profissionais autônomos. Desenvolvida sob os princípios de **Spec-Driven Development (SDD)**, com garantia estrita de concorrência (*zero double-booking via advisory locks em nível de banco*) e interface limpa projetada em **Angular** e **Go**.
 
 ---
@@ -16,7 +20,32 @@
   - **Base de Clientes (`/admin/clientes`)**: Histórico de atendimentos, total investido e contato direto via WhatsApp.
   - **Dashboard & KPIs (`/admin/dashboard`)**: Métricas de receita realizada, receita prevista, taxa de cancelamento e evolução diária com gráficos interativos.
 - **Acesso Demo em 1 Clique**: Botão de login instantâneo na tela `/login` para demonstração rápida sem digitação manual.
+- **Modo Escuro / Dark Mode Nativo**: Alternância de tema claro/escuro com paleta preta neutra de alto contraste e destaques em verde esmeralda.
 - **Seeder Idempotente Automático**: Ao iniciar, o banco de dados é populado automaticamente com especialistas, serviços, clientes e consultas da semana.
+
+---
+
+## 📸 Demonstração Visual (Screenshots)
+
+### 🖥️ Painel Administrativo
+
+| Dashboard & KPIs | Agenda de Atendimentos |
+| :---: | :---: |
+| ![Dashboard & KPIs](docs/screenshots/04-admin-dashboard.png) | ![Agenda de Atendimentos](docs/screenshots/05-admin-agenda.png) |
+
+| Gestão de Especialistas & Escala | Catálogo de Serviços & Buffers |
+| :---: | :---: |
+| ![Especialistas](docs/screenshots/06-admin-professionals.png) | ![Serviços](docs/screenshots/07-admin-services.png) |
+
+| Base de Clientes & Pacientes | Tela de Login com Demo em 1 Clique |
+| :---: | :---: |
+| ![Clientes](docs/screenshots/08-admin-customers.png) | ![Login](docs/screenshots/03-login.png) |
+
+### 🌐 Área Pública & Agendamento
+
+| Landing Page de Alta Conversão | Fluxo de Agendamento em 3 Etapas |
+| :---: | :---: |
+| ![Landing Page](docs/screenshots/01-landing-page.png) | ![Agendamento Online](docs/screenshots/02-booking.png) |
 
 ---
 

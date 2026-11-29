@@ -16,4 +16,3 @@ frontend/.angular/
 .env
 .DS_Store
 *.log
-layout*.png

@@ -1,0 +1,192 @@
+.agenda-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card-kpi {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: 18px 20px;
+  min-width: 0;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+  }
+
+  &.active-kpi {
+    box-shadow: 0 0 0 2px #10B981, 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+}
+
+.table-container-card {
+  background-color: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  padding: 24px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.btn-novo-agendamento {
+  background-color: #10B981 !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+
+  &:hover {
+    background-color: #059669 !important;
+  }
+}
+
+.btn-atualizar {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #1e293b !important;
+  border-radius: 10px !important;
+  padding: 10px 16px !important;
+
+  &:hover {
+    background-color: #f8fafc !important;
+  }
+}
+
+.custom-select-filter {
+  font-size: 0.75rem !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+:host ::ng-deep .custom-select-filter .p-select {
+  border-radius: 10px !important;
+}
+
+.table-cell-header {
+  padding: 14px 18px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  color: #64748B !important;
+  background: transparent !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.table-cell-data {
+  padding: 14px 18px !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+}
+
+.table-row-item {
+  transition: background-color 0.15s ease-in-out;
+
+  &:hover {
+    background-color: #f8fafc;
+  }
+}
+
+.client-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% !important;
+}
+
+.status-pill {
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+}
+
+.action-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px !important;
+  transition: all 0.15s ease-in-out;
+
+  &:hover {
+    background-color: #f1f5f9;
+  }
+}
+
+/* Dark Mode Overrides (Pure Black & Neutral Dark) */
+:host-context(html.app-dark) {
+  .card-kpi {
+    background-color: #121212;
+    border-color: #262626;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+    &:hover {
+      border-color: #383838;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.7);
+    }
+
+    &.active-kpi {
+      box-shadow: 0 0 0 2px #10B981, 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  .table-container-card {
+    background-color: #121212;
+    border-color: #262626;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  .btn-atualizar {
+    background-color: #1C1C1C !important;
+    border-color: #2A2A2A !important;
+    color: #FFFFFF !important;
+
+    &:hover {
+      background-color: #262626 !important;
+    }
+  }
+
+  .custom-select-filter {
+    background-color: #181818 !important;
+    border-color: #2A2A2A !important;
+    color: #FFFFFF !important;
+  }
+
+  .table-cell-header {
+    border-bottom-color: #262626 !important;
+    color: #A1A1AA !important;
+  }
+
+  .table-cell-data {
+    border-bottom-color: #1C1C1C !important;
+  }
+
+  .table-row-item:hover {
+    background-color: #181818 !important;
+  }
+
+  .action-icon-btn:hover {
+    background-color: #222222 !important;
+  }
+}

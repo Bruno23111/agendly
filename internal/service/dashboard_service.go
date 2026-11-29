@@ -75,10 +75,6 @@ func (s *DashboardService) GetSummary(ctx context.Context, startDateStr, endDate
 			return nil, domain.ErrInvalidDate
 		}
 		startUTC = time.Date(st.Year(), st.Month(), st.Day(), 0, 0, 0, 0, loc).UTC()
-	} else {
-		// Default to start of current month
-		now := time.Now().In(loc)
-		startUTC = time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, loc).UTC()
 	}
 
 	if endDateStr != "" {
@@ -87,11 +83,6 @@ func (s *DashboardService) GetSummary(ctx context.Context, startDateStr, endDate
 			return nil, domain.ErrInvalidDate
 		}
 		endUTC = time.Date(et.Year(), et.Month(), et.Day(), 23, 59, 59, 999999999, loc).UTC()
-	} else {
-		// Default to end of current month
-		now := time.Now().In(loc)
-		firstOfNextMonth := time.Date(now.Year(), now.Month()+1, 1, 0, 0, 0, 0, loc)
-		endUTC = firstOfNextMonth.Add(-time.Nanosecond).UTC()
 	}
 
 	return s.appointmentRepo.GetDashboardMetrics(ctx, startUTC, endUTC)

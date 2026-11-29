@@ -191,6 +191,14 @@ func (r *AppointmentRepo) GetByProfessionalAndDateRange(ctx context.Context, pro
 }
 
 func (r *AppointmentRepo) GetDashboardMetrics(ctx context.Context, start, end time.Time) (*repository.DashboardMetrics, error) {
+	var startArg, endArg any
+	if !start.IsZero() {
+		startArg = start
+	}
+	if !end.IsZero() {
+		endArg = end
+	}
+
 	query := `
 		SELECT
 			COALESCE(SUM(total_price_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS realized_rev,
@@ -201,10 +209,11 @@ func (r *AppointmentRepo) GetDashboardMetrics(ctx context.Context, start, end ti
 			COUNT(*) FILTER (WHERE status = 'PENDING') AS pending_cnt,
 			COUNT(*) FILTER (WHERE status = 'CANCELED') AS canceled_cnt
 		FROM appointments
-		WHERE start_time >= $1 AND start_time <= $2
+		WHERE ($1::timestamptz IS NULL OR start_time >= $1)
+		  AND ($2::timestamptz IS NULL OR start_time <= $2)
 	`
 	m := &repository.DashboardMetrics{}
-	err := r.pool.QueryRow(ctx, query, start, end).Scan(
+	err := r.pool.QueryRow(ctx, query, startArg, endArg).Scan(
 		&m.RealizedRevenueCents,
 		&m.ExpectedRevenueCents,
 		&m.TotalAppointments,
@@ -230,11 +239,12 @@ func (r *AppointmentRepo) GetDashboardMetrics(ctx context.Context, start, end ti
 			COUNT(*) AS day_count,
 			COALESCE(SUM(total_price_cents) FILTER (WHERE status IN ('COMPLETED', 'CONFIRMED')), 0) AS day_rev
 		FROM appointments
-		WHERE start_time >= $1 AND start_time <= $2
+		WHERE ($1::timestamptz IS NULL OR start_time >= $1)
+		  AND ($2::timestamptz IS NULL OR start_time <= $2)
 		GROUP BY day_date
 		ORDER BY day_date ASC
 	`
-	rows, err := r.pool.Query(ctx, byDayQuery, start, end)
+	rows, err := r.pool.Query(ctx, byDayQuery, startArg, endArg)
 	if err != nil {
 		return nil, fmt.Errorf("failed to query appointments by day: %w", err)
 	}

@@ -1,0 +1,110 @@
+<div class="login-wrapper min-h-screen flex align-items-center justify-content-center p-3 relative overflow-hidden">
+  <!-- Top Right Theme Toggle -->
+  <div class="absolute top-0 right-0 p-3 z-3">
+    <button
+      type="button"
+      class="btn-theme-toggle"
+      [attr.aria-label]="themeService.isDarkMode() ? 'Mudar para tema claro' : 'Mudar para tema escuro'"
+      [title]="themeService.isDarkMode() ? 'Modo Claro' : 'Modo Escuro'"
+      (click)="themeService.toggleTheme()">
+      <i [class]="themeService.isDarkMode() ? 'pi pi-sun text-yellow-400' : 'pi pi-moon text-slate-700'"></i>
+    </button>
+  </div>
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="w-full max-w-28rem card-elevated p-5 surface-card border-round-2xl shadow-xl relative z-2">
+    <!-- Logo & Header -->
+    <div class="text-center mb-5">
+      <div class="flex justify-content-center mb-3">
+        <app-agendly-logo [iconSize]="56" fontSize="2rem" [subtitle]="true"></app-agendly-logo>
+      </div>
+      <p class="text-500 text-sm m-0">Acesso ao painel administrativo e de equipe</p>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="mb-4">
+        <p-message severity="error" [text]="errorMessage()!" styleClass="w-full"></p-message>
+      </div>
+    }
+
+    <!-- 1-Click Demo Showcase Button -->
+    <div class="mb-4">
+      <div class="demo-box p-3 border-round-xl border-1 border-primary-200 bg-primary-50 transition-all hover:shadow-md cursor-pointer mb-2" (click)="handleDemoLogin()">
+        <div class="flex align-items-center justify-content-between mb-1">
+          <div class="flex align-items-center gap-2">
+            <span class="w-1.5rem h-1.5rem border-circle bg-primary text-white flex align-items-center justify-content-center text-xs font-bold">
+              <i class="pi pi-bolt"></i>
+            </span>
+            <span class="font-bold text-primary-900 text-sm">Acesso Demonstrativo</span>
+          </div>
+          <span class="bg-primary text-white text-xs px-2 py-0.5 border-round-pill font-bold uppercase tracking-wider">1 Clique</span>
+        </div>
+        <p class="text-primary-700 text-xs m-0">Entre imediatamente como <strong>Administrador</strong> sem precisar digitar usuário e senha.</p>
+      </div>
+
+      <button
+        pButton
+        type="button"
+        class="btn-agendly w-full flex align-items-center justify-content-center gap-2 p-3 text-sm font-bold border-round-lg"
+        (click)="handleDemoLogin()"
+        [loading]="isLoadingDemo()">
+        <i class="pi pi-sign-in"></i>
+        <span>Entrar com Conta Demo</span>
+      </button>
+
+      <div class="flex align-items-center my-4">
+        <div class="border-top-1 surface-border flex-1"></div>
+        <span class="px-3 text-400 text-xs text-uppercase font-semibold tracking-wider">ou credenciais</span>
+        <div class="border-top-1 surface-border flex-1"></div>
+      </div>
+    </div>
+
+    <!-- Standard Credentials Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+      <div class="field mb-3">
+        <label for="email" class="block font-semibold text-700 text-xs uppercase mb-1">E-mail Profissional</label>
+        <input
+          id="email"
+          type="email"
+          pInputText
+          class="w-full p-3 text-sm"
+          placeholder="seu.email@exemplo.com"
+          formControlName="email"
+        />
+      </div>
+
+      <div class="field mb-4">
+        <label for="password" class="block font-semibold text-700 text-xs uppercase mb-1">Senha de Acesso</label>
+        <p-password
+          id="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full p-3 text-sm"
+          placeholder="Digite sua senha"
+        ></p-password>
+      </div>
+
+      <button
+        pButton
+        type="submit"
+        label="Acessar Painel"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        class="p-button-outlined p-button-secondary w-full p-3 text-sm font-bold"
+        [disabled]="loginForm.invalid"
+        [loading]="isLoadingStandard()">
+      </button>
+    </form>
+
+    <div class="text-center mt-4 pt-3 border-top-1 surface-border-light">
+      <a routerLink="/agendar" class="text-600 hover:text-primary transition-colors text-xs font-semibold no-underline inline-flex align-items-center gap-1">
+        <i class="pi pi-arrow-left text-xs"></i> Ir para página de agendamento online
+      </a>
+    </div>
+  </div>
+</div>

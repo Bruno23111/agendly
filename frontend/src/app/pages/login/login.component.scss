@@ -1,0 +1,59 @@
+.login-wrapper {
+  background: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.09) 0%, transparent 45%),
+              radial-gradient(circle at 88% 85%, rgba(5, 150, 105, 0.08) 0%, transparent 45%),
+              #F8FAFC;
+}
+
+:host-context(html.app-dark) .login-wrapper,
+html.app-dark .login-wrapper {
+  background: radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+              radial-gradient(circle at 88% 85%, rgba(5, 150, 105, 0.1) 0%, transparent 45%),
+              #000000 !important;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  background: rgba(16, 185, 129, 0.14);
+  top: -100px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 420px;
+  height: 420px;
+  background: rgba(5, 150, 105, 0.1);
+  bottom: -120px;
+  right: -120px;
+}
+
+.demo-box {
+  border-color: #A7F3D0 !important;
+  background: #ECFDF5 !important;
+
+  &:hover {
+    border-color: #10B981 !important;
+    background: #D1FAE5 !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.12);
+  }
+}
+
+:host-context(html.app-dark) .demo-box,
+html.app-dark .demo-box {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+
+  &:hover {
+    background: rgba(16, 185, 129, 0.22) !important;
+    border-color: #10B981 !important;
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.25);
+  }
+}
