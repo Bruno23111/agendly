@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agendapro-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: agendapro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d agendapro"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - agendapro-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: agendapro-backend
+    restart: always
+    environment:
+      PORT: 8080
+      ENV: development
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/agendapro?sslmode=disable
+      JWT_SECRET: agenda-pro-super-secret-jwt-key-2026
+      JWT_EXPIRATION_HOURS: 24
+      BUSINESS_TIMEZONE: America/Sao_Paulo
+      CORS_ALLOWED_ORIGINS: http://localhost:4200,http://127.0.0.1:4200,http://localhost:80,http://127.0.0.1:80
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - agendapro-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: agendapro-frontend
+    restart: always
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    networks:
+      - agendapro-net
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  agendapro-net:
+    driver: bridge

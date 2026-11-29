@@ -1,0 +1,18 @@
+# Go Binaries and Caches
+bin/
+.gopath/
+.gocache/
+.tools/
+
+# Node & Frontend
+node_modules/
+dist/
+.angular/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# System and Environment
+.env
+.DS_Store
+*.log

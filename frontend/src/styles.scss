@@ -1,0 +1,201 @@
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+:root {
+  --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Agendly Brand Identity Palette */
+  --agendly-emerald: #10B981;
+  --agendly-dark-emerald: #059669;
+  --agendly-charcoal: #0F172A;
+  --agendly-mint: #ECFDF5;
+
+  /* Core Palette */
+  --primary-color: #10B981;
+  --primary-hover: #059669;
+  --primary-light: #ECFDF5;
+  --primary-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  --surface-ground: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-border: #E2E8F0;
+  --surface-border-light: #F1F5F9;
+  --text-color: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #94A3B8;
+
+  --border-radius: 16px;
+  --border-radius-sm: 8px;
+  --border-radius-lg: 24px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 20px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.03);
+
+  /* PrimeNG 19 Theme Palette Overrides */
+  --p-primary-50: #ECFDF5;
+  --p-primary-100: #D1FAE5;
+  --p-primary-200: #A7F3D0;
+  --p-primary-300: #6EE7B7;
+  --p-primary-400: #34D399;
+  --p-primary-500: #10B981;
+  --p-primary-600: #059669;
+  --p-primary-700: #047857;
+  --p-primary-800: #065F46;
+  --p-primary-900: #064E3B;
+  --p-primary-color: #10B981;
+  --p-primary-contrast-color: #FFFFFF;
+  --p-primary-hover-color: #059669;
+  --p-primary-active-color: #047857;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-family);
+  background-color: var(--surface-ground);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family);
+  color: var(--agendly-charcoal);
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.text-gradient {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-mint {
+  background-color: var(--agendly-mint) !important;
+}
+
+.card-elevated {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &.card-hoverable:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #CBD5E1;
+  }
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* WhatsApp Branded Elements */
+.btn-whatsapp {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.28);
+  transition: all 0.2s ease;
+  &:hover {
+    background: linear-gradient(135deg, #20BA5A 0%, #0E7367 100%) !important;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.38);
+    transform: translateY(-1px);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Primary Button Styling */
+.btn-agendly {
+  background: var(--primary-gradient) !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+  }
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Slot Chips */
+.slot-chip {
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* PrimeNG Overrides */
+.p-button {
+  font-family: var(--font-family);
+  border-radius: var(--border-radius-sm);
+  font-weight: 600;
+}
+
+.p-inputtext, .p-password-input {
+  font-family: var(--font-family);
+  border-radius: var(--border-radius-sm);
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+    border-color: #10B981 !important;
+  }
+}
+
+.p-tag {
+  font-family: var(--font-family);
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+  background: #F8FAFC;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.825rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--surface-border);
+}
