@@ -1,9 +1,5 @@
 # 📅 Agendly — Agendamento Inteligente & Gestão de Serviços
 
-<p align="center">
-  <img src="layout_ref.png" alt="Agendly Preview" width="800" style="border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);" />
-</p>
-
 **Agendly** é uma plataforma SaaS moderna, de alta conversão e resiliente de agendamento online e gerenciamento completo para clínicas, consultórios, salões e profissionais autônomos. Desenvolvida sob os princípios de **Spec-Driven Development (SDD)**, com garantia estrita de concorrência (*zero double-booking via advisory locks em nível de banco*) e interface limpa projetada em **Angular** e **Go**.
 
 ---
